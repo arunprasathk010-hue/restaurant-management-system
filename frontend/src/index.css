@@ -1,0 +1,610 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   The Royal Grove — Stone Path Premium Luxury Design System
+   Global CSS: Variables, Typography, Utilities, Animations
+   Inspired by: Apple · Figma · 5-Star Hotel Design · Premium Hospitality
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,300;1,14..32,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Design Tokens — Stone Path ─────────────────────────────────────── */
+:root {
+  /* ── Backgrounds ─── */
+  --bg-primary:      #E8E5DF;   /* Warm limestone — page base */
+  --bg-secondary:    #DDD9D1;   /* Slightly deeper stone */
+  --bg-surface:      rgba(255,255,255,0.45);  /* Frosted alabaster glass */
+  --bg-elevated:     rgba(255,255,255,0.60);  /* Elevated glass panel */
+  --bg-card:         #A49A87;   /* Primary warm stone card */
+  --bg-card-sec:     #A5A58D;   /* Secondary sage-stone card */
+  --bg-sidebar:      #968F83;   /* Warm slate sidebar */
+
+  /* ── Text — guaranteed legibility ─── */
+  --text-primary:    #1F1F1F;   /* Near-black charcoal — headings */
+  --text-secondary:  #4A4A4A;   /* Soft charcoal — body */
+  --text-muted:      #6B6560;   /* Subdued — labels/captions */
+  --text-light:      #F5F2ED;   /* Warm white — text on dark stone surfaces */
+  --text-on-card:    #F5F2ED;   /* Readable on stone card backgrounds */
+
+  /* ── Borders ─── */
+  --border:          rgba(150,143,131,0.20);
+  --border-hover:    rgba(150,143,131,0.40);
+  --border-strong:   rgba(150,143,131,0.55);
+
+  /* ── Glass Surfaces ─── */
+  --glass-bg:        rgba(255,255,255,0.45);
+  --glass-bg-hover:  rgba(255,255,255,0.58);
+  --glass-border:    rgba(150,143,131,0.22);
+
+  /* ── Buttons ─── */
+  --btn-primary-bg:  #1F1F1F;
+  --btn-primary-fg:  #FFFFFF;
+  --btn-primary-hover: #363636;
+
+  /* ── Shadows — warm, soft, naturalistic ─── */
+  --shadow-xs:   0 1px 3px rgba(31,24,12,0.04);
+  --shadow-sm:   0 2px 8px  rgba(31,24,12,0.06);
+  --shadow-md:   0 8px 24px rgba(31,24,12,0.08), 0 2px 6px rgba(31,24,12,0.03);
+  --shadow-lg:   0 16px 40px rgba(31,24,12,0.10), 0 4px 12px rgba(31,24,12,0.04);
+  --shadow-xl:   0 24px 64px rgba(31,24,12,0.13), 0 8px 24px rgba(31,24,12,0.05);
+  --shadow-hover:0 20px 48px rgba(31,24,12,0.14), 0 6px 18px rgba(31,24,12,0.06);
+
+  /* ── Transitions ─── */
+  --ease-luxury:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Styles ─────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Geist', sans-serif;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  /* ── Stone Path Text Selection — deep navy blue ── */
+  ::selection {
+    background: #1E3A5F;
+    color: #FFFFFF;
+  }
+  ::-moz-selection {
+    background: #1E3A5F;
+    color: #FFFFFF;
+  }
+}
+
+/* ── Custom Scrollbar — Stone Theme ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #E8E5DF;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150,143,131,0.40);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150,143,131,0.65);
+}
+
+/* ── Glass Card System ───────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-card-hover {
+  transition: all 0.4s var(--ease-luxury);
+}
+.glass-card-hover:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ── Stone Surface Cards ─────────────────────────────────────────────────── */
+.stone-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  color: var(--text-light);
+  transition: all 0.35s var(--ease-luxury);
+}
+
+.stone-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stone-card-sage {
+  background: var(--bg-card-sec);
+}
+
+/* ── Surface Cards (frosted glass) ───────────────────────────────────────── */
+.surface-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.35s var(--ease-luxury);
+}
+
+.surface-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ── Primary Button — Dark Stone ─────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 13px 28px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-luxury);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 16px rgba(31,31,31,0.20);
+}
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 0 10px 28px rgba(31,31,31,0.28);
+}
+.btn-primary:active {
+  transform: scale(0.99) translateY(0);
+}
+
+/* ── Ghost Button ───────────────────────────────────────────────────────── */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 13px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-luxury);
+}
+.btn-ghost:hover {
+  background: rgba(31,31,31,0.06);
+  border-color: var(--border-hover);
+  transform: scale(1.02);
+}
+
+/* ── Stone CTA Button ───────────────────────────────────────────────────── */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1F1F1F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-luxury);
+  box-shadow: 0 4px 16px rgba(31,31,31,0.20);
+}
+.sp-btn:hover {
+  background: #363636;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(31,31,31,0.28);
+}
+.sp-btn:active {
+  transform: scale(0.99);
+}
+
+/* ── Typography Utilities ────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #1F1F1F 0%, #4A4A4A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #1F1F1F 0%, #6B6560 50%, #A49A87 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-shine {
+  background: linear-gradient(135deg, #1F1F1F 0%, #4A4A4A 30%, #1F1F1F 60%, #6B6560 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Section Label — uppercase micro-text ─────────────────────────────────── */
+.section-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Ambient Stone Glow Blobs ────────────────────────────────────────────── */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.50;
+}
+
+.pulse-glow {
+  animation: glowPulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.30; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.12); }
+}
+
+/* ── Scroll-Triggered Fade-In ────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s var(--ease-luxury),
+              transform 0.85s var(--ease-luxury);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Premium Table Styles ────────────────────────────────────────────────── */
+.premium-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.premium-table th {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  background: rgba(232,229,223,0.70);
+}
+
+.premium-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.30);
+  transition: background 0.2s ease;
+}
+
+.premium-table tr:hover td {
+  background: rgba(255,255,255,0.55);
+  color: var(--text-primary);
+}
+
+.premium-table tr:first-child th:first-child { border-top-left-radius: 16px; }
+.premium-table tr:first-child th:last-child  { border-top-right-radius: 16px; }
+
+/* ── Status Badges ───────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge-success {
+  background: rgba(101,119,93,0.14);
+  color: #3D5A30;
+  border: 1px solid rgba(101,119,93,0.22);
+}
+.badge-pending {
+  background: rgba(164,154,135,0.18);
+  color: #5C5043;
+  border: 1px solid rgba(164,154,135,0.30);
+}
+.badge-error {
+  background: rgba(180,60,60,0.10);
+  color: #9B2B2B;
+  border: 1px solid rgba(180,60,60,0.20);
+}
+.badge-info {
+  background: rgba(30,58,95,0.10);
+  color: #1E3A5F;
+  border: 1px solid rgba(30,58,95,0.18);
+}
+
+/* ── Form Input Styles ───────────────────────────────────────────────────── */
+.premium-input {
+  width: 100%;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--shadow-xs);
+}
+.premium-input:focus {
+  border-color: rgba(150,143,131,0.55);
+  background: rgba(255,255,255,0.72);
+  box-shadow: 0 0 0 3px rgba(150,143,131,0.15);
+}
+.premium-input::placeholder {
+  color: var(--text-muted);
+}
+
+.premium-input-icon { position: relative; }
+.premium-input-icon input { padding-left: 46px; }
+.premium-input-icon .icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* ── Loading Spinner ─────────────────────────────────────────────────────── */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid rgba(31,31,31,0.12);
+  border-top-color: #1F1F1F;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Timeline Pulse ──────────────────────────────────────────────────────── */
+.timeline-pulse {
+  position: relative;
+}
+.timeline-pulse::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(31,31,31,0.20);
+  opacity: 0.4;
+  animation: timelineRing 1.8s infinite ease-out;
+}
+@keyframes timelineRing {
+  0%   { transform: translate(-50%, -50%) scale(0.6); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+/* ── Tilt Card Perspective ───────────────────────────────────────────────── */
+.tilt-container {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* ── Divider Lines ───────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  border: none;
+}
+
+/* ── Scrollbar Hidden Utility ────────────────────────────────────────────── */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Page Transition ─────────────────────────────────────────────────────── */
+.page-enter {
+  animation: fadeSlideUp 0.55s var(--ease-luxury) both;
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Stone Glass Panel ───────────────────────────────────────────────────── */
+.stone-glass {
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(150,143,131,0.22);
+  box-shadow: 0 8px 32px rgba(31,24,12,0.08);
+}
+
+/* ── Light Glass ─────────────────────────────────────────────────────────── */
+.light-glass {
+  background: rgba(255,255,255,0.60);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Section Backgrounds ─────────────────────────────────────────────────── */
+.sp-section {
+  background: #DDD9D1;
+}
+
+/* ── Floating Sidebar ────────────────────────────────────────────────────── */
+.sidebar-glass {
+  background: rgba(150,143,131,0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(150,143,131,0.30);
+  box-shadow: 4px 0 32px rgba(31,24,12,0.10);
+}
+
+/* ── KPI Stat Card ───────────────────────────────────────────────────────── */
+.kpi-card {
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(150,143,131,0.20);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(31,24,12,0.06);
+  transition: all 0.4s var(--ease-luxury);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(31,24,12,0.11);
+  background: rgba(255,255,255,0.60);
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.70), transparent);
+}
+
+/* ── Stone Floating Shape ─────────────────────────────────────────────────── */
+.stone-shape {
+  position: absolute;
+  border-radius: 60% 40% 70% 30% / 60% 30% 70% 40%;
+  background: linear-gradient(135deg, rgba(164,154,135,0.15), rgba(165,165,141,0.10));
+  filter: blur(2px);
+  pointer-events: none;
+  animation: floatOrganic 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrganic {
+  0%   { transform: translateY(0px)  rotate(0deg)  scale(1); }
+  33%  { transform: translateY(-18px) rotate(6deg)  scale(1.03); }
+  66%  { transform: translateY(-8px)  rotate(-4deg) scale(0.98); }
+  100% { transform: translateY(-22px) rotate(8deg)  scale(1.04); }
+}
+
+/* ── Magnetic Button ─────────────────────────────────────────────────────── */
+.magnetic-btn {
+  transition: transform 0.3s var(--ease-luxury);
+  will-change: transform;
+}
+
+/* ── Text Size Utility ───────────────────────────────────────────────────── */
+.text-xxs {
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+
+/* ── Nav Active Indicator ────────────────────────────────────────────────── */
+.nav-active-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: #1F1F1F;
+  border-radius: 50%;
+  margin: 2px auto 0;
+}
+
+/* ── Chart Container ─────────────────────────────────────────────────────── */
+.chart-container {
+  background: rgba(255,255,255,0.40);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Order Status Track ──────────────────────────────────────────────────── */
+.status-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.status-track-fill {
+  height: 100%;
+  background: #1F1F1F;
+  border-radius: 3px;
+  transition: width 0.6s var(--ease-luxury);
+}
+
+/* ── Cursor Interactions ─────────────────────────────────────────────────── */
+.cursor-stone {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='%231F1F1F' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%231F1F1F'/%3E%3C/svg%3E") 10 10, auto;
+}

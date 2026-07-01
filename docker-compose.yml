@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  db:
+    image: mongo:latest
+    container_name: rms-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - rms-network
+
+  backend:
+    build: ./backend
+    container_name: rms-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://db:27017/rms
+      - JWT_SECRET=supersecretjwtkey_antigravity_rms_2026
+      - CLOUDINARY_CLOUD_NAME=mock_cloud_name
+      - CLOUDINARY_API_KEY=mock_api_key
+      - CLOUDINARY_API_SECRET=mock_api_secret
+      - RAZORPAY_KEY_ID=mock_razorpay_key_id
+      - RAZORPAY_KEY_SECRET=mock_razorpay_key_secret
+      - NODE_ENV=production
+    depends_on:
+      - db
+    networks:
+      - rms-network
+
+  frontend:
+    build: ./frontend
+    container_name: rms-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - rms-network
+
+volumes:
+  mongo-data:
+
+networks:
+  rms-network:
+    driver: bridge
